@@ -1,0 +1,10 @@
+UniStudy Organizer — Enhancements (v2)
+-------------------------------------------------
+What changed:
+1) Edit items: notes/ideas/quizzes now support editing via the same dialogs.
+2) Search bars: per-tab search to filter content quickly.
+3) Files: added download button in list and viewer; safer deletion with confirmation.
+4) UI: small badges, slimmer buttons, and viewer actions.
+5) Deletion now prompts for confirmation.
+How to run:
+- Serve locally (e.g., `python3 -m http.server 8080`) and open /index.html

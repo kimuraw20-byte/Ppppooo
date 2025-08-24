@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subject</title>
+  <link rel="stylesheet" href="subject.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+</head>
+<body>
+  <header class="app-header">
+    <a class="back" href="index.html" aria-label="Back">←</a>
+    <h1 id="subjectTitle">Subject</h1>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="notes">Notes</button>
+    <button class="tab-btn" data-tab="files">Files</button>
+    <button class="tab-btn" data-tab="ideas">Ideas</button>
+    <button class="tab-btn" data-tab="quizzes">Quizzes</button>
+  </nav>
+
+  <main class="container">
+    <!-- Notes -->
+    <section id="notes" class="tab active">
+      <div class="toolbar">
+        <button id="addNote" class="primary">إضافة ملاحظة</button>
+        <button id="exportData" class="ghost">تصدير</button>
+        <label class="file-input ghost">
+          استيراد <input type="file" id="importData" accept="application/json">
+        </label>
+      </div>
+      <ul id="notesList" class="cards"></ul>
+      <p class="empty" id="notesEmpty">لا توجد ملاحظات بعد</p>
+    </section>
+
+    <!-- Files -->
+    <section id="files" class="tab">
+      <div class="toolbar">
+        <label class="primary file-input">
+          رفع ملف
+          <input type="file" id="filePicker" accept=".pdf,image/*,audio/*">
+        </label>
+      </div>
+      <ul id="filesList" class="cards"></ul>
+      <p class="empty" id="filesEmpty">لا توجد ملفات بعد</p>
+
+      <div id="viewer" class="viewer">
+        <p class="muted">اختر ملفًا لعرضه هنا</p>
+      </div>
+    </section>
+
+    <!-- Ideas -->
+    <section id="ideas" class="tab">
+      <div class="toolbar">
+        <button id="addIdea" class="primary">إضافة فكرة</button>
+      </div>
+      <ul id="ideasList" class="cards"></ul>
+      <p class="empty" id="ideasEmpty">لا توجد أفكار بعد</p>
+    </section>
+
+    <!-- Quizzes -->
+    <section id="quizzes" class="tab">
+      <div class="toolbar">
+        <button id="addQuiz" class="primary">إضافة سؤال</button>
+      </div>
+      <ul id="quizzesList" class="cards"></ul>
+      <p class="empty" id="quizzesEmpty">لا توجد أسئلة بعد</p>
+    </section>
+  </main>
+
+  <!-- حوارات -->
+  <dialog id="noteDialog" class="dialog">
+    <form method="dialog" id="noteForm">
+      <h3>ملاحظة جديدة</h3>
+      <label>العنوان
+        <input type="text" id="noteTitle" required>
+      </label>
+      <label>التفاصيل
+        <textarea id="noteBody" rows="5"></textarea>
+      </label>
+      <menu>
+        <button value="cancel" class="ghost">إلغاء</button>
+        <button value="default" id="saveNote" class="primary">حفظ</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="ideaDialog" class="dialog">
+    <form method="dialog" id="ideaForm">
+      <h3>فكرة جديدة</h3>
+      <label>الفكرة
+        <textarea id="ideaText" rows="5" required></textarea>
+      </label>
+      <menu>
+        <button value="cancel" class="ghost">إلغاء</button>
+        <button value="default" id="saveIdea" class="primary">حفظ</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="quizDialog" class="dialog">
+    <form method="dialog" id="quizForm">
+      <h3>سؤال جديد</h3>
+      <label>السؤال
+        <input type="text" id="quizQ" required>
+      </label>
+      <label>الإجابة
+        <input type="text" id="quizA" required>
+      </label>
+      <menu>
+        <button value="cancel" class="ghost">إلغاء</button>
+        <button value="default" id="saveQuiz" class="primary">حفظ</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer class="app-footer">
+    <small id="quotaInfo">يحفظ محليًا عبر IndexedDB • يدعم ملفات PDF/صور/صوت</small>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="subject.js"></script>
+</body>
+</html>

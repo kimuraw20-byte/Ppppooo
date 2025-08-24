@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniStudy Organizer</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>UniStudy Organizer</h1>
+  </header>
+
+  <main class="container">
+    <h2 class="subtitle">موادك الدراسية</h2>
+    <section class="grid">
+      <a class="card subject s1" href="subject.html?name=Mathematics"><span class="icon">➗</span><span>Mathematics</span></a>
+      <a class="card subject s2" href="subject.html?name=Physics"><span class="icon">🧲</span><span>Physics</span></a>
+      <a class="card subject s3" href="subject.html?name=Chemistry"><span class="icon">🧪</span><span>Chemistry</span></a>
+      <a class="card subject s4" href="subject.html?name=Literature"><span class="icon">📑</span><span>Literature</span></a>
+      <a class="card subject s5" href="subject.html?name=History"><span class="icon">🏺</span><span>History</span></a>
+      <a class="card subject s6" href="subject.html?name=Computer Science"><span class="icon">💻</span><span>Computer Science</span></a>
+    </section>
+
+    <div class="tip">
+      اضغط على أي مادة لتنظيم ملاحظاتك وملفاتك وأفكارك والاختبارات.
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <small>PWA — يعمل بدون إنترنت ويحفظ البيانات محليًا (IndexedDB)</small>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
